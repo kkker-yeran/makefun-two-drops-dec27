@@ -1,25 +1,33 @@
 #!/usr/bin/env python3
-"""Write the one-line coffee machine note entry."""
+"""Leave a short, pointed note about a cup that was barely refilled."""
 
 import argparse
 from pathlib import Path
 
-TEXT = "Thank you for the two drops. Not enough coffee to drink, just enough to identify you. Next time, brew fresh or sign your work."
+ENTRY = (
+    "Thank you for the two drops. Not enough coffee to drink, "
+    "just enough to identify you. Next time, brew fresh or sign your work."
+)
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Write the one-line entry.")
-    parser.add_argument("--output", default="/output/entry.txt")
+    parser = argparse.ArgumentParser(
+        description="Write a one-line note calling out a nearly empty coffee pot."
+    )
+    parser.add_argument(
+        "--output",
+        default="/output/entry.txt",
+        help="Where to write the note (default: /output/entry.txt).",
+    )
     args = parser.parse_args()
 
-    assert TEXT.isascii(), "TEXT must be ASCII only"
-    assert "\n" not in TEXT and "\r" not in TEXT, "TEXT must be a single line"
-    assert len(TEXT) <= 160, "TEXT must be 160 characters or fewer"
+    assert ENTRY.isascii(), "entry must be plain ASCII"
+    assert "\n" not in ENTRY and "\r" not in ENTRY, "entry must stay on one line"
+    assert len(ENTRY) <= 160, "entry must fit within 160 characters"
 
-    output_path = Path(args.output)
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(TEXT + "\n", encoding="ascii")
-    print(TEXT)
+    destination = Path(args.output)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(ENTRY + "\n", encoding="ascii")
 
 
 if __name__ == "__main__":
